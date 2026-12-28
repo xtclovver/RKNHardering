@@ -1008,8 +1008,9 @@ class MainActivity : AppCompatActivity() {
                 statusBypass.setTextColor(statusColor(StatusSemantic.REVIEW))
                 stopLoadingStatusAnimation()
                 updateCheckStatus(getString(R.string.main_check_stopped))
+                val cancelledStages = loadingStages.toList()
                 markLoadingStagesCancelled()
-                loadingStages.toList().forEach { stage ->
+                cancelledStages.forEach { stage ->
                     setTileStatus(
                         tileIdForStage(stage),
                         TILE_STATUS_REVIEW,
